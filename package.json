@@ -1,0 +1,80 @@
+{
+  "name": "ocr-click-plugin",
+  "version": "2.2.1",
+  "description": "An Appium plugin that uses OCR (Optical Character Recognition) to find and click text elements on mobile device screens with AI-powered screen analysis",
+  "main": "dist/index.js",
+  "appium": {
+    "pluginName": "ocr-click-plugin",
+    "mainClass": "OCRClickPlugin"
+  },
+  "scripts": {
+    "dev": "npm run uninstall && npm run install-plugin && npm run run-server",
+    "build": "npx tsc",
+    "test": "mocha --require ts-node/register -p test/plugin.spec.js --exit --timeout 260000",
+    "prepublish": "npx tsc",
+    "postinstall": "node install.js",
+    "install-sharp": "SHARP_IGNORE_GLOBAL_LIBVIPS=1 npm install --include=optional sharp",
+    "lint": "eslint '**/*.js' --fix",
+    "prettier": "prettier '**/*.js' --write --single-quote",
+    "clear-cache": "rm -rf $HOME/.cache/ocr-click-plugin",
+    "uninstall": "export APPIUM_HOME=/Users/jitu-patel/.appium && (appium plugin uninstall ocr-click-plugin || exit 0)",
+    "install-plugin": "export APPIUM_HOME=/Users/jitu-patel/.appium && npm run build && appium plugin install --source=local $(pwd)",
+    "reinstall-plugin": "export APPIUM_HOME=/Users/jitu-patel/.appium && (appium plugin uninstall ocr-click-plugin || exit 0) && npm run install-plugin",
+    "run-server": "export APPIUM_HOME=/Users/jitu-patel/.appium && /opt/homebrew/bin/appium server -ka 800 --use-plugins=ocr-click-plugin,ai-appium-lens --allow-cors"
+  },
+  "keywords": [
+    "appium",
+    "plugin",
+    "ocr",
+    "tesseract",
+    "mobile",
+    "automation",
+    "text-recognition",
+    "click",
+    "android",
+    "ios",
+    "ai",
+    "google-cloud",
+    "vertex-ai",
+    "gemini",
+    "computer-vision",
+    "screen-analysis"
+  ],
+  "author": "Jitu Patel",
+  "license": "ISC",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/yourusername/ocr-click-plugin.git"
+  },
+  "bugs": {
+    "url": "https://github.com/yourusername/ocr-click-plugin/issues"
+  },
+  "homepage": "https://github.com/yourusername/ocr-click-plugin#readme",
+  "files": [
+    "dist/",
+    "README.md",
+    "SETUP_AI.md",
+    "package.json",
+    "install.js"
+  ],
+  "dependencies": {
+    "@appium/base-plugin": "^2.2.47",
+    "@google-cloud/vertexai": "^1.10.0",
+    "appium-support": "^2.55.0",
+    "jimp": "^1.6.0",
+    "tesseract.js": "^4.0.2"
+  },
+  "optionalDependencies": {
+    "sharp": "^0.34.2"
+  },
+  "peerDependencies": {
+    "appium": "^2.19.0"
+  },
+  "devDependencies": {
+    "sharp": "^0.34.2",
+    "typescript": "^5.6.3"
+  },
+  "engines": {
+    "node": ">=16.0.0 <25.0.0"
+  }
+}
